@@ -1,0 +1,12 @@
+{
+  "name": "Program 10 \u2013 n8n Webhook Workflow",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "axios": "^1.7.9"
+  }
+}

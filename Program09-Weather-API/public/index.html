@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Weather API</title></head>
+<body><h2>Weather Information – Bengaluru</h2><button onclick="getWeather()">Get Weather</button><p id="msg"></p>
+<table border="1" cellpadding="8">
+<tr><th>City</th><td id="city"></td></tr><tr><th>Temperature</th><td id="temp"></td></tr>
+<tr><th>Wind Speed</th><td id="wind"></td></tr><tr><th>Weather Code</th><td id="code"></td></tr><tr><th>Time</th><td id="time"></td></tr>
+</table><script>
+async function getWeather(){document.getElementById("msg").textContent="Loading...";try{let r=await fetch("/weather"),d=await r.json();if(!r.ok)throw Error(d.message);for(let [id,key] of [["city","city"],["temp","temperature"],["wind","windSpeed"],["code","weatherCode"],["time","time"]])document.getElementById(id).textContent=d[key];document.getElementById("msg").textContent="";}catch(e){document.getElementById("msg").textContent=e.message;}}
+</script></body></html>

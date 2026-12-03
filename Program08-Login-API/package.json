@@ -1,0 +1,11 @@
+{
+  "name": "Program 08 \u2013 Login API",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

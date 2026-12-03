@@ -1,0 +1,13 @@
+{
+  "name": "Program 13 \u2013 AI-Assisted Shopping Cart",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "dotenv": "^16.4.7",
+    "openai": "^4.80.1"
+  }
+}

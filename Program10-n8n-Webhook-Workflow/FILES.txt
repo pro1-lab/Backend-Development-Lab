@@ -1,0 +1,6 @@
+Files in this practical:
+.env.example
+README.md
+package.json
+public/index.html
+server.js

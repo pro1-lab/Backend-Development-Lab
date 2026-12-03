@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>n8n Integration</title></head>
+<body><h2>n8n Webhook Integration</h2><button onclick="sendData()">Send Data</button>
+<p id="result"></p><p id="status"></p><p id="message"></p>
+<script>
+async function sendData(){try{let r=await fetch("/send-data"),d=await r.json();document.getElementById("result").textContent=d.message||"";document.getElementById("status").textContent=d.n8nResponse?.status||"Failed";document.getElementById("message").textContent=d.n8nResponse?.message||d.error||"";}catch(e){document.getElementById("result").textContent=e.message;}}
+</script></body></html>

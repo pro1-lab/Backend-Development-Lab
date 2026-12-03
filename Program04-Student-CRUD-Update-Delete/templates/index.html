@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Student CRUD</title></head>
+<body>
+<h2>Student Registration</h2>
+<form action="/register" method="POST">
+    Name: <input name="name" required><br><br>
+    Email: <input type="email" name="email" required><br><br>
+    <button type="submit">Register</button>
+</form>
+<p><a href="/students" target="_blank">View All Students (JSON)</a></p>
+<hr>
+<h2>Update Student Name</h2>
+<form id="updateForm">
+    Student ID: <input type="number" id="updateId" min="1" required><br><br>
+    New Name: <input id="newName" required><br><br>
+    <button>Update Student</button>
+</form>
+<hr>
+<h2>Delete Student</h2>
+<form id="deleteForm">
+    Student ID: <input type="number" id="deleteId" min="1" required><br><br>
+    <button>Delete Student</button>
+</form>
+<p id="message"></p>
+<script>
+const message = document.getElementById("message");
+document.getElementById("updateForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const body = new URLSearchParams({name: document.getElementById("newName").value});
+    const id = document.getElementById("updateId").value;
+    const response = await fetch(`/update/${id}`, {method:"POST", body});
+    message.textContent = await response.text();
+});
+document.getElementById("deleteForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const id = document.getElementById("deleteId").value;
+    const response = await fetch(`/delete/${id}`, {method:"POST"});
+    const data = await response.json();
+    message.textContent = data.message;
+});
+</script>
+</body>
+</html>

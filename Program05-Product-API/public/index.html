@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Product API</title></head>
+<body>
+<h2>Product Management System</h2>
+<input id="name" placeholder="Product Name"><input id="price" type="number" placeholder="Price">
+<button onclick="addProduct()">Add Product</button><button onclick="loadProducts()">Show Products</button>
+<p id="message"></p>
+<table border="1" cellpadding="8"><thead><tr><th>ID</th><th>Name</th><th>Price</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+async function loadProducts(){
+ const r=await fetch("/products"), data=await r.json();
+ document.getElementById("rows").innerHTML=data.map(p=>`<tr><td>${p.id}</td><td>${safe(p.name)}</td><td>${p.price}</td></tr>`).join("");
+}
+async function addProduct(){
+ const name=document.getElementById("name").value.trim(), price=Number(document.getElementById("price").value);
+ if(!name || !price){document.getElementById("message").textContent="Enter all fields.";return;}
+ const r=await fetch("/products",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,price})});
+ const d=await r.json(); document.getElementById("message").textContent=d.message; loadProducts();
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+loadProducts();
+</script></body></html>

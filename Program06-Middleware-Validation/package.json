@@ -1,0 +1,11 @@
+{
+  "name": "Program 06 \u2013 Middleware and Validation",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

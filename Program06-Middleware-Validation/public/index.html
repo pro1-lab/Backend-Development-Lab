@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Product Validation</title></head>
+<body><h2>Product Management</h2>
+<input id="name" placeholder="Product Name"><input id="price" type="number" placeholder="Price">
+<button onclick="add()">Add Product</button><button onclick="load()">View Products</button><p id="msg"></p>
+<table border="1" cellpadding="8"><tbody id="rows"></tbody></table>
+<script>
+async function load(){let r=await fetch("/products"),p=await r.json();document.getElementById("rows").innerHTML="<tr><th>ID</th><th>Name</th><th>Price</th></tr>"+p.map(x=>`<tr><td>${x.id}</td><td>${safe(x.name)}</td><td>${x.price}</td></tr>`).join("");}
+async function add(){let name=document.getElementById("name").value,price=Number(document.getElementById("price").value);let r=await fetch("/products",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,price})});let d=await r.json();document.getElementById("msg").textContent=d.message;load();}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}load();
+</script></body></html>

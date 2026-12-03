@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Task Manager</title></head>
+<body><h2>Task Manager</h2><input id="title" placeholder="Task Title"><input id="status" placeholder="Status">
+<button onclick="add()">Add Task</button><button onclick="load()">View Tasks</button><p id="msg"></p>
+<table border="1" cellpadding="8"><tbody id="rows"></tbody></table>
+<script>
+async function load(){let r=await fetch("/tasks"),t=await r.json();document.getElementById("rows").innerHTML="<tr><th>ID</th><th>Title</th><th>Status</th></tr>"+t.map(x=>`<tr><td>${x.id}</td><td>${safe(x.title)}</td><td>${safe(x.status)}</td></tr>`).join("");}
+async function add(){let title=document.getElementById("title").value,status=document.getElementById("status").value;let r=await fetch("/tasks",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,status})});let d=await r.json();document.getElementById("msg").textContent=d.message;if(r.ok){document.getElementById("title").value="";document.getElementById("status").value="";load();}}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}load();
+</script></body></html>

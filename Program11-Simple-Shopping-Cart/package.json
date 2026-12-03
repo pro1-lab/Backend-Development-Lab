@@ -1,0 +1,11 @@
+{
+  "name": "Program 11 \u2013 Simple Shopping Cart",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

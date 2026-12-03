@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Simple Shopping Cart</title></head>
+<body><h2>Simple Shopping Cart</h2><input id="customer" placeholder="Customer Name"><input id="product" placeholder="Product Name">
+<button onclick="addOrder()">Add Order</button><button onclick="showOrders()">Show Orders</button><p id="message"></p>
+<table border="1" cellpadding="8"><tbody id="orders"></tbody></table>
+<script>
+async function addOrder(){let customer=document.getElementById("customer").value,product=document.getElementById("product").value;let r=await fetch("/addOrder",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({customer,product})});let d=await r.json();document.getElementById("message").textContent=d.message;if(r.ok){document.getElementById("customer").value="";document.getElementById("product").value="";showOrders();}}
+async function showOrders(){let r=await fetch("/showOrders"),o=await r.json();document.getElementById("orders").innerHTML="<tr><th>ID</th><th>Customer</th><th>Product</th></tr>"+o.map(x=>`<tr><td>${x.id}</td><td>${safe(x.customer)}</td><td>${safe(x.product)}</td></tr>`).join("");}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}showOrders();
+</script></body></html>
